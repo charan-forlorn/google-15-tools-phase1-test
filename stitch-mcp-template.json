@@ -1,10 +1,9 @@
 {
   "mcpServers": {
     "stitch": {
-      "command": "npx",
-      "args": ["-y", "@google/stitch-sdk"],
-      "env": {
-        "STITCH_API_KEY": "REPLACE_WITH_YOUR_STITCH_API_KEY"
+      "serverUrl": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "REPLACE_WITH_YOUR_STITCH_API_KEY"
       }
     }
   }

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KopiFlow — Smart Cafe Menu &amp; Order Summary</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdcc3",
+            "surface-container-low": "#f6f3ee",
+            "surface-container-high": "#ebe8e3",
+            "surface-container-highest": "#e5e2dd",
+            "primary-container": "#2c1e16",
+            "tertiary-fixed": "#d8e5e7",
+            "on-primary-container": "#9a8479",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#dac2b5",
+            "on-background": "#1c1c19",
+            "on-primary-fixed": "#261911",
+            "primary": "#130803",
+            "surface-bright": "#fcf9f4",
+            "on-surface": "#1c1c19",
+            "tertiary": "#020c0e",
+            "on-secondary-fixed-variant": "#6e3900",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#172325",
+            "surface-container": "#f0ede9",
+            "secondary-container": "#fe932c",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#dac2b5",
+            "on-secondary-fixed": "#2f1500",
+            "on-primary-fixed-variant": "#54433a",
+            "primary-fixed": "#f7ddd0",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#f3f0eb",
+            "on-tertiary-fixed": "#111d1f",
+            "background": "#fcf9f4",
+            "on-tertiary-fixed-variant": "#3d494b",
+            "on-tertiary-container": "#7e8b8d",
+            "tertiary-fixed-dim": "#bcc9cb",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#80756f",
+            "on-secondary-container": "#663500",
+            "secondary-fixed-dim": "#ffb77d",
+            "surface-variant": "#e5e2dd",
+            "surface": "#fcf9f4",
+            "on-surface-variant": "#4e4540",
+            "inverse-surface": "#31302d",
+            "surface-dim": "#dcdad5",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#d2c4bd",
+            "error": "#ba1a1a",
+            "secondary": "#904d00",
+            "surface-tint": "#6d5a50"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Newsreader"],
+            "body-md": ["DM Sans"],
+            "body-sm": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "display-lg-mobile": ["Newsreader"],
+            "display-lg": ["Newsreader"],
+            "label-lg": ["DM Sans"],
+            "headline-lg": ["Newsreader"],
+            "headline-sm": ["DM Sans"],
+            "label-md": ["DM Sans"],
+            "label-sm": ["DM Sans"],
+            "headline-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 docked full-width bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 text-headline-md font-headline-md text-primary dark:text-inverse-primary tracking-tight font-bold" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+<span>KopiFlow</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold border-b-2 border-secondary dark:border-secondary-container pb-1 hover:text-primary dark:hover:text-inverse-primary active:scale-[0.98] transition-all duration-200" href="#espresso">Espresso</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-[0.98] transition-all duration-200 pb-1" href="#pour-over">Pour Over</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-[0.98] transition-all duration-200 pb-1" href="#cold-brew">Cold Brew</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-[0.98] transition-all duration-200 pb-1" href="#matcha-tea">Matcha &amp; Tea</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary active:scale-[0.98] transition-all duration-200 pb-1" href="#pastries">Pastries</a>
+</nav>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-4">
+<button aria-label="Shopping Bag" class="relative p-2 rounded-full hover:bg-surface-container transition-colors text-primary dark:text-inverse-primary active:scale-[0.98] transition-all duration-200" id="header-cart-btn">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm flex items-center justify-center" id="header-cart-count">3</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Smart Cafe Status Bar -->
+<div class="mb-8 bg-primary-container text-surface-bright rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-container"></span>
+</span>
+<span class="text-label-lg font-label-lg tracking-wide">Table 04 • Smart Barista Active</span>
+</div>
+<div class="flex items-center gap-6 text-body-sm font-body-sm text-primary-fixed-dim">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary-container">schedule</span>
+          Est. Brew Time: <strong class="text-surface-bright font-medium">4–6 mins</strong>
+</span>
+<span class="hidden sm:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary-container">thermostat</span>
+          Espresso Boiler: <strong class="text-surface-bright font-medium">93.2°C</strong>
+</span>
+</div>
+</div>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Signature Drinks Menu (8 cols) -->
+<section class="lg:col-span-8 space-y-6">
+<!-- Section Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline-variant/60 pb-5">
+<div>
+<p class="text-label-md font-label-md text-secondary uppercase tracking-widest mb-1">Seasonal Roastery Selection</p>
+<h1 class="text-headline-lg font-headline-lg text-primary">Signature Drinks</h1>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-xs">
+            Small-batch beans roasted in Chiang Mai &amp; ceremonial Uji matcha, brewed to order.
+          </p>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex flex-wrap items-center gap-2.5" id="category-filters">
+<button class="filter-pill px-4 py-1.5 rounded-full text-label-md font-label-md bg-primary-container text-surface-bright transition-all duration-200" data-filter="all">
+            All Drinks
+          </button>
+<button class="filter-pill px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-primary-container hover:bg-surface-container-high transition-all duration-200" data-filter="espresso">
+            Espresso
+          </button>
+<button class="filter-pill px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-primary-container hover:bg-surface-container-high transition-all duration-200" data-filter="matcha">
+            Matcha &amp; Tea
+          </button>
+<button class="filter-pill px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-primary-container hover:bg-surface-container-high transition-all duration-200" data-filter="cold-brew">
+            Cold Brew
+          </button>
+<button class="filter-pill px-4 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-primary-container hover:bg-surface-container-high transition-all duration-200" data-filter="pour-over">
+            Pour Over
+          </button>
+</div>
+<!-- Drinks Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="menu-grid">
+<!-- Card 1: Iced Americano -->
+<article class="menu-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-outline" data-category="espresso">
+<div>
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="An artisanal Iced Americano in a crystal-clear ribbed glass resting on a warm cream travertine cafe table. Rich dark espresso swirls gracefully through chilled water and crystal-clear ice cubes. Soft morning sunlight casts gentle shadows across the minimalist specialty coffee bar, evoking a warm, organic, sunlit editorial aesthetic with deep espresso tones and creamy highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzFquwL1nCxiLl0uagq4z4qzY1IQGXaULogg1uXF_RmJ5TbGUkPCHQAVqShmGS0E8ouH-MDFTU22_jvFthtGlMsIEShbr7cytBrhaz28xM73koprb7HslYnCJrIf2Mxc4nrPNyd1XxwgsBz7VRV5GbZ8ihR7snvonC97S4VRXX8oK3crulC_rhBOcK-rHnQ66ltVBpp5bqd6Le9fTNJwMByu6N6odIFqMmRHhUob7oBeL_0k4RJ88PaL82GV5sQSE"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<h2 class="text-headline-md font-headline-md text-primary">Iced Americano</h2>
+<span class="text-label-lg font-label-lg text-primary whitespace-nowrap">75 THB</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                  Double-shot Chiang Mai Arabica pulled over crystal ice. Crisp dark cacao, toasted hazelnut, and clean citrus finish.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" onclick="addToCart('iced-americano', 'Iced Americano', 75)">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                Add to Cart
+              </button>
+</div>
+</article>
+<!-- Card 2: Dirty Latte -->
+<article class="menu-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-outline" data-category="espresso">
+<div>
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A signature Dirty Latte served in a chilled, heavy-bottomed glass on a warm cream linen surface. Velvety ristretto espresso cascades in dramatic caramel-amber ribbons into ice-cold, creamy milk. Soft natural window light illuminates the rich contrast between deep roasted coffee and silky ivory milk, capturing a tactile, unhurried specialty coffee roaster aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfISWCH2VwoNJbkC2NhZ1VGq6fgrrQpmaYEy65FST6t5YBfr7zS-ybyytyL99H7iDgnEs3JPqrNOIBr1CWhCd6l2_z58UzV-wGgvU-XqbbGz-EoJsuQkjOi6IXJXwSHM6amS10gg0KMhUUwCzHMAAFRiSJ-aQz9tioYTK5fYnKnLg0k0U6zCtOzYBiidWWLexlxLnVHdkWbtduiH-JMNbg-MTgQUTTbmaZqi8d_exi8GjDerQeEH31lA-JPzZv4vU"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<h2 class="text-headline-md font-headline-md text-primary">Dirty Latte</h2>
+<span class="text-label-lg font-label-lg text-primary whitespace-nowrap">95 THB</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                  Velvety ristretto layered over ultra-chilled Hokkaido-style milk. Notes of burnt caramel, butterscotch, and sweet cream.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" onclick="addToCart('dirty-latte', 'Dirty Latte', 95)">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                Add to Cart
+              </button>
+</div>
+</article>
+<!-- Card 3: Uji Matcha Oat -->
+<article class="menu-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-outline" data-category="matcha">
+<div>
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A vibrant ceremonial Uji Matcha Oat latte in a minimalist clear glass resting on a warm cream stone counter. Rich emerald-green whisked matcha floats atop creamy oat milk and ice cubes. Sunlit cafe ambiance with soft shadows, natural wood accents, and warm organic materiality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzt34ZB9y0PnQfy4B4NW-ks1yanHBI1FPRIfaB1LuMOcnU8Kp_pLab-xIPWS7HAAucf3BnqbNOxzDqeu00v27Ah5YB4oZ62yIhgj5gjFlxzNFTtUPxkzactirDmy4a1HMVLtjkUondS6Nb2rNS2mDUQbBIK58BhFOHDAaL3F-kY8_7wdk7lgNc11gCvwJH6ilaCxjpjMZB1BzsRPN2nJJQwV0bMKf2x-cKrttPtnJYMWMrfCIzFXCfG43PTAxXeDQ"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<h2 class="text-headline-md font-headline-md text-primary">Uji Matcha Oat</h2>
+<span class="text-label-lg font-label-lg text-primary whitespace-nowrap">110 THB</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                  First-harvest Kyoto ceremonial matcha hand-whisked with barista oat milk. Umami-rich, velvety, with zero bitterness.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" onclick="addToCart('uji-matcha-oat', 'Uji Matcha Oat', 110)">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                Add to Cart
+              </button>
+</div>
+</article>
+<!-- Card 4: Yuzu Cold Brew -->
+<article class="menu-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-outline" data-category="cold-brew">
+<div>
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A refreshing Yuzu Cold Brew coffee in a tall minimalist glass garnished with a dehydrated citrus wheel on a warm cream cafe table. Deep amber-brown cold brew coffee meets golden yuzu juice over clear ice. Warm sunlit editorial photography with soft shadows and artisanal cafe atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB27o155bMeeuJtZsNGicG7Uc2O_GSAKQOzGcGZ5wP8F9UT02tK44vc-g2f4awRcXntTUejEtLjAWlj0E_h-Dmqug--_qftfHw4jJtkL00BqOEdwN9M2aTlPhXoIsWvfCWjmgAH8kgAZUr2lreqYp6esEQ_FN7sK150KRiIq3R8O_0Gt2l2drG2qT4J8Ley8CVugzyeolZa-Ycw6hJwZ_xpUw9m0c9el_sdLqhCZfYLNSeYkasqI2buIVhz0Dm1Te4"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<h2 class="text-headline-md font-headline-md text-primary">Yuzu Cold Brew</h2>
+<span class="text-label-lg font-label-lg text-primary whitespace-nowrap">105 THB</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                  18-hour slow-steeped Ethiopian cold brew infused with Japanese yuzu zest. Bright floral aroma and sparkling acidity.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" onclick="addToCart('yuzu-cold-brew', 'Yuzu Cold Brew', 105)">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                Add to Cart
+              </button>
+</div>
+</article>
+<!-- Card 5: Single Origin Pour Over -->
+<article class="menu-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-outline" data-category="pour-over">
+<div>
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="An artisanal V60 glass pour-over coffee carafe resting on a warm cream ceramic tray beside a handmade stoneware cup. Clear amber-mahogany filter coffee glows in soft morning sunlight. Minimalist specialty coffee roaster aesthetic with warm wood and linen textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzifvBXBc9YZRjDgu9Q104Ba1jxCw2sE4FGZKXHhrKdTCxW_0xtuUKSaU0Wh6H1NLCnW0KC0mvQpwk73rSI1vsdCMoyYbSQt4Oo6hA06QmBzGz0z8oCm30_CrbuT3_09X_ViYQeUcSVq3RJvDMYgflGAhDSE2i4AKWD7FDI1I7QUI76PaBYbkFDe_9101cghsIX8Hd2vaYYZ6wLBu8R4yHYewMxplWy0Ba1DN8LitMDyTVJcTWahSuTuwgtuIZLcI"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<h2 class="text-headline-md font-headline-md text-primary">Doi Pangkhon V60</h2>
+<span class="text-label-lg font-label-lg text-primary whitespace-nowrap">120 THB</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                  Washed high-altitude Thai single origin. Delicate jasmine blossom, honeyed peach, and silky tea-like body.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" onclick="addToCart('doi-pangkhon-v60', 'Doi Pangkhon V60', 120)">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                Add to Cart
+              </button>
+</div>
+</article>
+<!-- Card 6: Flat White -->
+<article class="menu-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-outline" data-category="espresso">
+<div>
+<div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A classic Flat White in a handcrafted warm cream ceramic cup with intricate rosetta latte art on top. Positioned on a sunlit oak cafe table with soft morning shadows. Rich espresso brown crema meets velvety microfoam, embodying artisanal coffee craft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvk3Na7R8jFmQ_y6WmFEjDlUFEY3D3-xcmhIHTeU6XgS8oqKD-EYBgsXh-gnA3Ehv0S2taSWJAWUmW8Kz3WwXIgHPACeITzHT14KvJIgdHGe4Nh5ot9O2TEHWUK_ZSFI2Bv5TzjkhO9u2TtKxzPryrGGcixCQ7C2aSHZ3JuNSvRBCdHA6JD3ovKazF4fOg1Lk02C8VETM7B419jgKa0OsR9km_uFpkNVzcRlI9DP2tZ8TqDNm_e7pPMAp5gwJtJUw"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between gap-2 mb-1.5">
+<h2 class="text-headline-md font-headline-md text-primary">Flat White</h2>
+<span class="text-label-lg font-label-lg text-primary whitespace-nowrap">90 THB</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                  Silky microfoam folded into a balanced double espresso. Smooth milk chocolate, roasted almond, and lingering sweetness.
+                </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2">
+<button class="w-full py-3 px-4 rounded-lg bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" onclick="addToCart('flat-white', 'Flat White', 90)">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                Add to Cart
+              </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Column: Sticky Order Summary / Cart Summary (4 cols) -->
+<aside class="lg:col-span-4 lg:sticky lg:top-24">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/70 p-6">
+<!-- Cart Header -->
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-4 mb-5">
+<div>
+<h2 class="text-headline-md font-headline-md text-primary">Order Summary</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Table 04 • Dine-in</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-primary-container text-label-md font-label-md" id="cart-item-badge">
+              3 items
+            </span>
+</div>
+<!-- Cart Items List -->
+<div class="divide-y divide-outline-variant/40 max-h-[380px] overflow-y-auto pr-1" id="cart-items-container">
+<!-- Populated by JS -->
+</div>
+<!-- Empty State (hidden when items exist) -->
+<div class="hidden py-10 text-center" id="cart-empty-state">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">local_cafe</span>
+<p class="text-body-md font-body-md text-on-surface-variant">Your tray is currently empty.</p>
+<p class="text-body-sm font-body-sm text-outline mt-1">Select a signature drink to begin.</p>
+</div>
+<!-- Order Totals -->
+<div class="border-t border-outline-variant/60 mt-5 pt-4 space-y-2.5">
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Subtotal</span>
+<span id="cart-subtotal">280 THB</span>
+</div>
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>VAT (7%)</span>
+<span id="cart-tax">20 THB</span>
+</div>
+<div class="flex justify-between text-headline-sm font-headline-sm text-primary pt-2 border-t border-outline-variant/40">
+<span>Total</span>
+<span id="cart-total">300 THB</span>
+</div>
+</div>
+<!-- Checkout Button -->
+<button class="mt-6 w-full py-3.5 px-6 rounded-lg bg-primary-container hover:bg-primary text-surface-bright text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="checkout-btn" onclick="handleCheckout()">
+<span>Checkout</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<p class="text-label-sm font-label-sm text-outline text-center mt-3">
+            Orders are sent directly to the smart espresso bar.
+          </p>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    // Initial Cart State featuring the 3 signature drinks
+    let cart = [
+      { id: 'iced-americano', name: 'Iced Americano', price: 75, qty: 1, note: 'Less ice, no syrup' },
+      { id: 'dirty-latte', name: 'Dirty Latte', price: 95, qty: 1, note: 'Extra chilled milk' },
+      { id: 'uji-matcha-oat', name: 'Uji Matcha Oat', price: 110, qty: 1, note: 'Oat milk, 25% sweet' }
+    ];
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('cart-empty-state');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const taxEl = document.getElementById('cart-tax');
+      const totalEl = document.getElementById('cart-total');
+      const badgeEl = document.getElementById('cart-item-badge');
+      const headerCountEl = document.getElementById('header-cart-count');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      badgeEl.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'}`;
+      headerCountEl.textContent = totalQty;
+
+      if (cart.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        subtotalEl.textContent = '0 THB';
+        taxEl.textContent = '0 THB';
+        totalEl.textContent = '0 THB';
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      checkoutBtn.disabled = false;
+      checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      container.innerHTML = cart.map(item => `
+        <div class="py-4 first:pt-1 last:pb-1">
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <h3 class="text-body-md font-body-md font-medium text-primary">${item.name}</h3>
+              <p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">${item.note}</p>
+            </div>
+            <span class="text-label-lg font-label-lg text-primary whitespace-nowrap">${item.price * item.qty} THB</span>
+          </div>
+          <div class="flex items-center justify-between mt-3">
+            <div class="inline-flex items-center rounded-lg border border-outline-variant/70 bg-surface-container-low">
+              <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center text-primary hover:bg-surface-container rounded-l-lg transition-colors" aria-label="Decrease quantity">
+                <span class="material-symbols-outlined text-[16px]">remove</span>
+              </button>
+              <span class="px-3 text-label-md font-label-md text-primary">${item.qty}</span>
+              <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center text-primary hover:bg-surface-container rounded-r-lg transition-colors" aria-label="Increase quantity">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+              </button>
+            </div>
+            <span class="text-label-sm font-label-sm text-outline">${item.price} THB each</span>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const tax = Math.round(subtotal * 0.07);
+      const total = subtotal + tax;
+
+      subtotalEl.textContent = `${subtotal} THB`;
+      taxEl.textContent = `${tax} THB`;
+      totalEl.textContent = `${total} THB`;
+    }
+
+    function addToCart(id, name, price) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1, note: 'Standard recipe' });
+      }
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function handleCheckout() {
+      const btn = document.getElementById('checkout-btn');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Sent to Barista!</span>`;
+      btn.classList.remove('bg-primary-container', 'hover:bg-primary');
+      btn.classList.add('bg-secondary');
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('bg-secondary');
+        btn.classList.add('bg-primary-container', 'hover:bg-primary');
+      }, 2200);
+    }
+
+    // Category Filter Logic
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.getAttribute('data-filter');
+
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.remove('bg-primary-container', 'text-surface-bright');
+          p.classList.add('bg-surface-container', 'text-primary-container');
+        });
+        pill.classList.remove('bg-surface-container', 'text-primary-container');
+        pill.classList.add('bg-primary-container', 'text-surface-bright');
+
+        document.querySelectorAll('.menu-card').forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Initial render
+    renderCart();
+  </script>
+</body></html>
