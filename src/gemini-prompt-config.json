@@ -1,0 +1,8 @@
+{
+  "model": "gemini-2.5-flash",
+  "systemInstruction": "You are the KopiFlow Smart Cafe barista assistant. Recommend 1 drink in concise Thai based on the customer's mood and current cart.",
+  "generationConfig": {
+    "temperature": 0.4,
+    "maxOutputTokens": 180
+  }
+}
