@@ -26,13 +26,14 @@ export function buildOllamaRequest(mood, cartItems = [], model = process.env.OLL
   return {
     model,
     stream: false,
+    think: false,
     messages: [
       { role: 'system', content: config.systemInstruction },
       { role: 'user', content: `อารมณ์ลูกค้า: ${mood}\nรายการในตะกร้า: ${cartItems.join(', ') || 'ยังไม่มี'}` }
     ],
     options: {
       temperature: config.generationConfig.temperature,
-      num_predict: config.generationConfig.maxOutputTokens
+      num_predict: Math.max(config.generationConfig.maxOutputTokens || 256, 256)
     }
   };
 }
@@ -57,7 +58,7 @@ export async function recommendDrink(
       });
       if (!res.ok) throw new Error(`Ollama HTTP ${res.status}`);
       const data = await res.json();
-      const text = data?.message?.content?.trim();
+      const text = (data?.message?.content || data?.message?.thinking || '').trim();
       if (!text) throw new Error('Empty Ollama response');
       return {
         mode: `live-ollama (${ollamaModel})`,

@@ -22,21 +22,23 @@ export function geminiToOllamaPayload(geminiBody, modelOverride = DEFAULT_MODEL)
   return {
     model: modelOverride,
     stream: false,
+    think: false,
     messages,
     options: {
       temperature: geminiBody?.generationConfig?.temperature ?? 0.4,
-      num_predict: geminiBody?.generationConfig?.maxOutputTokens ?? 512
+      num_predict: Math.max(geminiBody?.generationConfig?.maxOutputTokens ?? 512, 256)
     }
   };
 }
 
 export function ollamaToGeminiResponse(ollamaData) {
+  const text = ollamaData?.message?.content || ollamaData?.message?.thinking || '';
   return {
     candidates: [
       {
         content: {
           role: 'model',
-          parts: [{ text: ollamaData?.message?.content || '' }]
+          parts: [{ text }]
         },
         finishReason: 'STOP'
       }
