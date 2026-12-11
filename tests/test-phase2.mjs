@@ -6,7 +6,7 @@ const req = buildGeminiRequest('อยากได้ความสดชื่
 assert.equal(req.model, 'gemini-2.5-flash');
 assert.ok(req.contents[0].parts[0].text.includes('อยากได้ความสดชื่น'));
 
-const fallback = await recommendDrink('อยากได้ความสดชื่น', [], '');
+const fallback = await recommendDrink('อยากได้ความสดชื่น', [], '', { provider: 'gemini' });
 assert.equal(fallback.mode, 'offline-fallback');
 assert.ok(fallback.recommendation.includes('Americano'));
 

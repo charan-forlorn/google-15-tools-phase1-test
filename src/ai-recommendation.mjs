@@ -22,7 +22,57 @@ export function buildGeminiRequest(mood, cartItems = []) {
   };
 }
 
-export async function recommendDrink(mood, cartItems = [], apiKey = process.env.GEMINI_API_KEY) {
+export function buildOllamaRequest(mood, cartItems = [], model = process.env.OLLAMA_MODEL || 'gemma4:e2b') {
+  return {
+    model,
+    stream: false,
+    messages: [
+      { role: 'system', content: config.systemInstruction },
+      { role: 'user', content: `อารมณ์ลูกค้า: ${mood}\nรายการในตะกร้า: ${cartItems.join(', ') || 'ยังไม่มี'}` }
+    ],
+    options: {
+      temperature: config.generationConfig.temperature,
+      num_predict: config.generationConfig.maxOutputTokens
+    }
+  };
+}
+
+export async function recommendDrink(
+  mood,
+  cartItems = [],
+  apiKey = process.env.GEMINI_API_KEY,
+  options = {}
+) {
+  const provider = options.provider || process.env.AI_PROVIDER || (apiKey ? 'gemini' : 'ollama');
+  const ollamaBase = options.ollamaBase || process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
+  const ollamaModel = options.ollamaModel || process.env.OLLAMA_MODEL || 'gemma4:e2b';
+
+  if (provider === 'ollama') {
+    try {
+      const ollamaPayload = buildOllamaRequest(mood, cartItems, ollamaModel);
+      const res = await fetch(`${ollamaBase}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ollamaPayload)
+      });
+      if (!res.ok) throw new Error(`Ollama HTTP ${res.status}`);
+      const data = await res.json();
+      const text = data?.message?.content?.trim();
+      if (!text) throw new Error('Empty Ollama response');
+      return {
+        mode: `live-ollama (${ollamaModel})`,
+        recommendation: text,
+        reason: `Local inference via Ollama at ${ollamaBase}`
+      };
+    } catch (err) {
+      return {
+        mode: 'offline-fallback',
+        recommendation: mood.includes('สดชื่น') ? 'Iced Americano (75 บาท)' : 'Dirty Latte (95 บาท)',
+        reason: `Ollama unreachable (${err.message}); used offline fallback`
+      };
+    }
+  }
+
   const payload = buildGeminiRequest(mood, cartItems);
   if (!apiKey) {
     return {
@@ -38,9 +88,7 @@ export async function recommendDrink(mood, cartItems = [], apiKey = process.env.
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ contents: payload.contents, generationConfig: payload.generationConfig })
   });
-  if (!res.ok) {
-    throw new Error(`Gemini API HTTP ${res.status}`);
-  }
+  if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}`);
   const data = await res.json();
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Dirty Latte';
   return { mode: 'live-gemini-api', recommendation: text.trim(), reason: 'Live response from Google AI Studio Free Tier' };
