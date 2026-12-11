@@ -4,7 +4,7 @@
 
 ## สรุปผลการทดสอบจริง (11 ธ.ค. 2026)
 
-- **ผ่าน (0 บาท):** Google Stitch MCP (`https://stitch.googleapis.com/mcp`), Pomelli (`assets/brand/github_brand_book_by_pomelli.pdf`), NotebookLM (3 ACTIVE sources / 22,503 tokens), Flow Music (`https://flowmusic.app` — 7 แทร็ก `.mp3` ใน `assets/media/`), Firebase Hosting Spark Free Tier ([kopiflow-phase1-charan-0thb.web.app](https://kopiflow-phase1-charan-0thb.web.app/)), และ 3-Tier Zero-Cost Router (`Ollama` + `NVIDIA NIM`)
+- **ผ่าน (0 บาท):** Google Stitch MCP (`https://stitch.googleapis.com/mcp`), Google Flow Studio (`https://flow.google.com/` ผ่าน `flow-mcp` → `assets/brand/flow-studio-kopiflow-hero.jpeg`, 0 เครดิต), Pomelli (`assets/brand/github_brand_book_by_pomelli.pdf`), NotebookLM (3 ACTIVE sources / 22,503 tokens), Flow Music (`https://flowmusic.app` — 7 แทร็ก `.mp3` ใน `assets/media/`), Firebase Hosting Spark Free Tier ([kopiflow-phase1-charan-0thb.web.app](https://kopiflow-phase1-charan-0thb.web.app/)), และ 3-Tier Zero-Cost Router (`Ollama` + `NVIDIA NIM`)
 - **ปิดตัว / ติด Gate / Waitlist:** Firebase Studio (ปิดสร้าง Workspace ใหม่ 22 มิ.ย. 2026 / Sunset 22 มี.ค. 2027), Jules (Read-Only / Error, Sunset 31 ธ.ค. 2026), Code Wiki (Catalog Gate → ทดแทนด้วย `scripts/generate-wiki.mjs`), Opal (ปิดตัว 17 พ.ย. 2026), Mixboard (ใช้งานไม่ได้), Learn Your Way (Waitlist), Disco (Waitlist / macOS only)
 - **รายงานฉบับโต้ตอบ:** เปิด [google-15-tools-simulator.html](https://kopiflow-phase1-charan-0thb.web.app/google-15-tools-simulator.html) เพื่อดูผลเทสทั้งหมดและจำลองการทำงานของ 3-Tier Router
 

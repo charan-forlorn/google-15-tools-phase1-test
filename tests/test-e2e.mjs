@@ -29,7 +29,8 @@ const mimeTypes = {
   '.json': 'application/json; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
   '.pdf': 'application/pdf',
-  '.mp3': 'audio/mpeg'
+  '.mp3': 'audio/mpeg',
+  '.jpeg': 'image/jpeg'
 };
 
 const staticServer = http.createServer((req, res) => {
