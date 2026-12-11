@@ -12,8 +12,8 @@
 ## 2. Flow Music Media Dropzone (`assets/media/`) — ✅ เสร็จสมบูรณ์
 นำไฟล์ `.mp3` ที่ทดสอบสร้างจาก `https://flowmusic.app` ทั้ง 7 แทร็กเข้าสู่ `assets/media/` และซิงก์เข้า `assets/manifest.json` เรียบร้อยแล้ว (`Before the Silence.mp3`, `Horizon in Motion.mp3`, `In My Head.mp3`, `Nothing's Gone.mp3`, `Rear-View Glass.mp3`, `Second Street.mp3`, `จังหวะของเรา.mp3`) พร้อมเล่นใน `index.html` ทันที
 
-## 3. Firebase Spark Free Tier Hosting (แทน Firebase Studio ที่ปิดสร้างใหม่)
-เนื่องจาก `firebase` CLI ยังไม่ได้ติดตั้งบนเครื่องและโปรเจกต์ยึดกฎงบ **0 บาท** (ห้ามผูก Cloud Billing):
-1. สร้างโปรเจกต์แผน **Spark (Free Tier)** ที่ Firebase Console
-2. คัดลอก `.firebaserc.example` เป็น `.firebaserc` แล้วใส่ Project ID
-3. รัน `npx firebase-tools login` และ `npx firebase-tools deploy --only hosting,firestore:rules`
+## 3. Firebase Spark Free Tier Hosting — ✅ Deploy สำเร็จ (0 บาท)
+- **Project ID**: `kopiflow-phase1-charan-0thb` (Spark Plan — No-cost $0/month)
+- **Live Hosting URL**: `https://kopiflow-phase1-charan-0thb.web.app`
+- **Simulator URL**: `https://kopiflow-phase1-charan-0thb.web.app/google-15-tools-simulator.html`
+- Deploy ผ่าน `npx firebase-tools deploy --only hosting` สำเร็จโดยไม่ผูก Cloud Billing
