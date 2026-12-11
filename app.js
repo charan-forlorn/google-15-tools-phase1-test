@@ -93,6 +93,20 @@ document.getElementById('ask-ai-btn').addEventListener('click', async () => {
   }
 });
 
+function renderOrderHistory() {
+  const el = document.getElementById('order-history');
+  if (!el) return;
+  const history = JSON.parse(localStorage.getItem('kopiflow_orders') || '[]');
+  if (!history.length) {
+    el.innerHTML = 'ยังไม่มีประวัติออเดอร์ในเครื่อง';
+    return;
+  }
+  el.innerHTML = history.slice(-5).reverse().map((o, idx) => {
+    const summary = (o.items || []).map(i => `${i.name} x${i.qty}`).join(', ');
+    return `<div style="padding:6px 0;border-bottom:1px solid var(--border);"><strong>#${history.length - idx}</strong> · ${o.totalThb} บาท (${o.tier})<br><small>${summary}</small></div>`;
+  }).join('');
+}
+
 document.getElementById('checkout-btn').addEventListener('click', () => {
   const statusEl = document.getElementById('order-status');
   const items = [];
@@ -114,15 +128,29 @@ document.getElementById('checkout-btn').addEventListener('click', () => {
   localStorage.setItem('kopiflow_orders', JSON.stringify(history));
   cart.clear();
   updateCartUI();
+  renderOrderHistory();
   statusEl.textContent = `บันทึกออเดอร์ #${history.length} (${totalThb} บาท, spark-free) เรียบร้อยแล้ว`;
+});
+
+document.getElementById('clear-history-btn')?.addEventListener('click', () => {
+  localStorage.removeItem('kopiflow_orders');
+  renderOrderHistory();
 });
 
 fetch('./assets/manifest.json')
   .then(r => r.json())
   .then(m => {
-    const mediaCount = (m.mediaAssets || []).filter(f => !f.endsWith('README.md')).length;
+    const audioFiles = (m.mediaAssets || []).filter(f => !f.endsWith('README.md'));
     document.getElementById('manifest-bar').innerHTML =
-      `Manifest Synced (${m.generatedAt}): Brand ${m.brandAssets.length} ไฟล์ | Media ${mediaCount} ไฟล์ | Knowledge ${m.knowledgeDocs.length} ไฟล์`;
+      `Manifest Synced (${m.generatedAt}): Brand ${m.brandAssets.length} ไฟล์ | Media ${audioFiles.length} ไฟล์ | Knowledge ${m.knowledgeDocs.length} ไฟล์`;
+    const mediaSlot = document.getElementById('media-slot');
+    if (mediaSlot) {
+      if (audioFiles.length) {
+        mediaSlot.innerHTML = audioFiles.map(f => `<div style="margin-bottom:8px;"><div>${f}</div><audio controls style="width:100%;margin-top:4px;" src="./${f}"></audio></div>`).join('');
+      } else {
+        mediaSlot.textContent = 'ยังไม่มีไฟล์เพลงใน assets/media/ — สร้างเพลงฟรีจาก flowmusic.app แล้วนำไฟล์ (.mp3/.wav) มาวางและรัน npm run sync เพื่อเล่นอัตโนมัติ';
+      }
+    }
   })
   .catch(() => {
     document.getElementById('manifest-bar').textContent = 'เปิดผ่าน HTTP server (เช่น npx serve) เพื่ออ่าน assets/manifest.json';
@@ -130,3 +158,4 @@ fetch('./assets/manifest.json')
 
 renderMenu();
 updateCartUI();
+renderOrderHistory();

@@ -48,7 +48,18 @@ export function ollamaToGeminiResponse(ollamaData) {
 }
 
 export function startProxyServer(port = PORT) {
+  const corsHeaders = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization'
+  };
+
   const server = http.createServer(async (req, res) => {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, corsHeaders);
+      res.end();
+      return;
+    }
     if (req.method === 'POST' && req.url.includes(':generateContent')) {
       let body = '';
       req.on('data', (chunk) => { body += chunk; });
@@ -62,16 +73,16 @@ export function startProxyServer(port = PORT) {
             body: JSON.stringify(ollamaPayload)
           });
           const ollamaJson = await upstream.json();
-          res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
+          res.writeHead(upstream.status, { ...corsHeaders, 'Content-Type': 'application/json' });
           res.end(JSON.stringify(ollamaToGeminiResponse(ollamaJson)));
         } catch (err) {
-          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.writeHead(500, { ...corsHeaders, 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ error: { message: err.message } }));
         }
       });
       return;
     }
-    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.writeHead(200, { ...corsHeaders, 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ status: 'ok', bridge: 'Gemini-REST -> Ollama', target: OLLAMA_BASE, defaultModel: DEFAULT_MODEL }));
   });
   return server.listen(port, '127.0.0.1');
