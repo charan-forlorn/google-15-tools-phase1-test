@@ -1,11 +1,18 @@
 {
-  "generatedAt": "2026-12-11T18:08:29.128Z",
+  "generatedAt": "2026-12-11T20:08:30.996Z",
   "brandAssets": [
     "assets/brand/brand-dna.example.json",
     "assets/brand/github_brand_book_by_pomelli.pdf"
   ],
   "mediaAssets": [
-    "assets/media/README.md"
+    "assets/media/Before the Silence.mp3",
+    "assets/media/Horizon in Motion.mp3",
+    "assets/media/In My Head.mp3",
+    "assets/media/Nothing's Gone.mp3",
+    "assets/media/README.md",
+    "assets/media/Rear-View Glass.mp3",
+    "assets/media/Second Street.mp3",
+    "assets/media/จังหวะของเรา.mp3"
   ],
   "knowledgeDocs": [
     "docs/knowledge/onboarding-guide.md",

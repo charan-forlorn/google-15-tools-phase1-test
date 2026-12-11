@@ -9,10 +9,8 @@
 | **Disco (GenTabs)** | ติด Waitlist / macOS Only | รอเปิดรองรับ Windows และหลุดคิว Waitlist |
 | **Mixboard** | ใช้งานไม่ได้ในรอบทดสอบจริง | ตรวจซ้ำที่ `https://labs.google/mixboard` เมื่อมีการอัปเดต |
 
-## 2. Flow Music Media Dropzone (`assets/media/`)
-1. สร้างและดาวน์โหลดไฟล์เสียง/MV (`.mp3`, `.wav`, `.mp4`) จาก `https://flowmusic.app`
-2. วางไฟล์ลงใน `assets/media/`
-3. รัน `npm run sync` เพื่ออัปเดต `assets/manifest.json`
+## 2. Flow Music Media Dropzone (`assets/media/`) — ✅ เสร็จสมบูรณ์
+นำไฟล์ `.mp3` ที่ทดสอบสร้างจาก `https://flowmusic.app` ทั้ง 7 แทร็กเข้าสู่ `assets/media/` และซิงก์เข้า `assets/manifest.json` เรียบร้อยแล้ว (`Before the Silence.mp3`, `Horizon in Motion.mp3`, `In My Head.mp3`, `Nothing's Gone.mp3`, `Rear-View Glass.mp3`, `Second Street.mp3`, `จังหวะของเรา.mp3`) พร้อมเล่นใน `index.html` ทันที
 
 ## 3. Firebase Spark Free Tier Hosting (แทน Firebase Studio ที่ปิดสร้างใหม่)
 เนื่องจาก `firebase` CLI ยังไม่ได้ติดตั้งบนเครื่องและโปรเจกต์ยึดกฎงบ **0 บาท** (ห้ามผูก Cloud Billing):

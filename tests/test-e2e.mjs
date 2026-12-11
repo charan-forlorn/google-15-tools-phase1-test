@@ -28,11 +28,12 @@ const mimeTypes = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
-  '.pdf': 'application/pdf'
+  '.pdf': 'application/pdf',
+  '.mp3': 'audio/mpeg'
 };
 
 const staticServer = http.createServer((req, res) => {
-  const cleanUrl = (req.url || '/').split('?')[0];
+  const cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
   const relPath = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
   const target = path.join(ROOT, relPath);
   if (!target.startsWith(ROOT) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
@@ -65,6 +66,12 @@ try {
   assert.ok(indexHtml.includes('KopiFlow Smart Cafe'), 'index.html missing brand title');
   assert.ok(indexHtml.includes('media-slot'), 'index.html missing Flow Music slot');
   assert.ok(indexHtml.includes('order-history'), 'index.html missing order history panel');
+
+  const manifest = await (await fetch(`http://127.0.0.1:${staticPort}/assets/manifest.json`)).json();
+  const mp3Files = (manifest.mediaAssets || []).filter(f => f.endsWith('.mp3'));
+  assert.ok(mp3Files.length >= 7, `Expected >= 7 Flow Music mp3 tracks in manifest, got ${mp3Files.length}`);
+  const mp3Res = await fetch(`http://127.0.0.1:${staticPort}/${encodeURI(mp3Files[0])}`);
+  assert.equal(mp3Res.status, 200, `Expected 200 when serving ${mp3Files[0]}`);
 
   // 2. Verify Proxy CORS Preflight + Health
   const optRes = await fetch(`http://127.0.0.1:${proxyPort}/v1beta/models/gemini-2.5-flash:generateContent`, { method: 'OPTIONS' });
