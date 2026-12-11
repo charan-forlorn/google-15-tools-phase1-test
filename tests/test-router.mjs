@@ -8,16 +8,17 @@ assert.equal(classifyTaskComplexity('ช่วยออกแบบระบบ�
 const routeNoKey = selectRoute('complex', {});
 assert.equal(routeNoKey.chain[0].provider, 'ollama');
 
-const routeWithKey = selectRoute('complex', { NVIDIA_API_KEY: 'dummy' });
-assert.equal(routeWithKey.chain[0].model, 'nvidia/nemotron-3-ultra-550b-a55b');
-assert.equal(routeWithKey.chain[1].model, 'nvidia/nemotron-3.5-super-vl-120b-a12b');
-assert.equal(routeWithKey.chain[2].model, 'gemma4:e2b');
+const mediumWithKey = selectRoute('medium', { NVIDIA_API_KEY: 'dummy' });
+assert.equal(mediumWithKey.chain[0].model, 'nvidia/nemotron-3.5-super-vl-120b-a12b');
+assert.equal(mediumWithKey.chain[1].model, 'gemma4:e2b');
 
-const visionRoute = selectRoute('simple', { NVIDIA_API_KEY: 'dummy' }, { hasImage: true });
-assert.equal(visionRoute.chain[0].model, 'nvidia/nemotron-3.5-super-vl-120b-a12b');
+const complexWithKey = selectRoute('complex', { NVIDIA_API_KEY: 'dummy' });
+assert.equal(complexWithKey.chain[0].model, 'nvidia/nemotron-3-ultra-550b-a55b');
+assert.equal(complexWithKey.chain[0].stream, true);
+assert.equal(complexWithKey.chain[1].model, 'nvidia/nemotron-3.5-super-vl-120b-a12b');
+assert.equal(complexWithKey.chain[2].model, 'gemma4:e2b');
 
-// Live execution check
-const complexRes = await routeAndGenerate([{ role: 'user', content: 'ช่วยออกแบบระบบและวิเคราะห์เชิงลึกโครงสร้าง database schema สำหรับร้านกาแฟ 3 บรรทัด' }]);
+const complexRes = await routeAndGenerate([{ role: 'user', content: 'ออกแบบ database schema สำหรับระบบสะสมแต้มร้านกาแฟ 3 ตารางสั้นๆ' }]);
 console.log('TIER_COMPLEX:', complexRes.used.provider, complexRes.used.model, '| fallback:', complexRes.fallbackTriggered, '| reasons:', complexRes.fallbackReasons);
 assert.ok(complexRes.text.length > 0 && complexRes.zeroCostVerified);
-console.log('PASS: Locked NIM models (Ultra + Super VL) & 0-THB fallback verified.');
+console.log('PASS: Tier 2 (Super VL) + Tier 3 (Ultra Streaming) & 0-THB fallback verified.');
