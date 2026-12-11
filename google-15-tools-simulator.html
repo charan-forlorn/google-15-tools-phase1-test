@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google 15 Tools — Zero-Cost Connectivity Simulator &amp; Report</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE8;
+      --ink: #2C1E16;
+      --muted: #6B5B50;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --pass: #1F883D;
+      --pass-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --fail: #B91C1C;
+      --fail-bg: #FEE2E2;
+      --border: #E5E0D8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Noto Sans Thai', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: var(--ink);
+      color: #FAF7F2;
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(217, 119, 6, 0.22);
+      color: #FCD34D;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+    header p { margin: 0; color: #E5DDD5; font-size: 14px; }
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: #D6CBC1;
+    }
+    .meta-row a { color: #FCD34D; text-decoration: none; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .kpi .sub { font-size: 12px; color: var(--muted); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      min-width: 240px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h3 { margin: 0; font-size: 16px; }
+    .cat { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-pass { background: var(--pass-bg); color: var(--pass); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-fail { background: var(--fail-bg); color: var(--fail); }
+    .card p { margin: 0; font-size: 13.5px; color: #3D2E25; }
+    .limit {
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--muted);
+    }
+    .sim-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .sim-btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);
+      padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .sim-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sim-out {
+      background: #0D1117; color: #F6F8FA; border-radius: 12px; padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+    code { background: var(--surface-alt); padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Strict 0 THB End-to-End Connectivity Audit</span>
+      <h1>Google 15 Tools — Connectivity Simulator &amp; Final Report</h1>
+      <p>สรุปผลการทดสอบเชื่อมต่อและใช้งานจริงแบบ End-to-End ภายใต้งบประมาณ 0 บาท (ไม่ผูก Cloud Billing / ไม่ใช้ Paid API)</p>
+      <div class="meta-row">
+        <span>Repo: <a href="https://github.com/charan-forlorn/google-15-tools-phase1-test" target="_blank" rel="noopener">charan-forlorn/google-15-tools-phase1-test</a></span>
+        <span>อัปเดตล่าสุด: 11 ธ.ค. 2026</span>
+        <span>Local Proxy: <code>http://127.0.0.1:11435</code></span>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="label">งบประมาณที่ใช้จริง</div>
+        <div class="val" style="color: var(--pass);">0 THB</div>
+        <div class="sub">Strict Zero-Cost Verified</div>
+      </div>
+      <div class="kpi">
+        <div class="label">เครื่องมือ Google ผ่านใช้งานจริง</div>
+        <div class="val">4 รายการ</div>
+        <div class="sub">Stitch MCP, Pomelli, NotebookLM, Flow Music</div>
+      </div>
+      <div class="kpi">
+        <div class="label">ปิดตัว / ติด Gate / Waitlist</div>
+        <div class="val">7 รายการ</div>
+        <div class="sub">Firebase Studio, Jules, Code Wiki, Opal, Mixboard, Learn Your Way, Disco</div>
+      </div>
+      <div class="kpi">
+        <div class="label">3-Tier Router Stability</div>
+        <div class="val" style="color: var(--pass);">9 / 9 ผ่าน</div>
+        <div class="sub">Fallback 0/9 | Ollama + NVIDIA NIM</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Zero-Cost 3-Tier Model Router Simulator (<code>src/model-router.mjs</code>)</h2>
+      <div class="sim-row">
+        <button class="sim-btn active" data-tier="1">Tier 1: Simple Task</button>
+        <button class="sim-btn" data-tier="2">Tier 2: Medium / Vision</button>
+        <button class="sim-btn" data-tier="3">Tier 3: Complex / Code &amp; Wiki</button>
+      </div>
+      <div class="sim-out" id="sim-output"></div>
+    </section>
+
+    <section class="panel">
+      <h2>ผลการทดสอบ 3-Tier Stability Benchmark &amp; Local Stack</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tier / Module</th>
+            <th>Model / Stack</th>
+            <th>Config สำคัญ</th>
+            <th>Avg Latency</th>
+            <th>Stability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tier 1 (Simple)</strong></td>
+            <td>Ollama Local <code>gemma4:e2b</code></td>
+            <td><code>think: false</code></td>
+            <td>3,200 ms</td>
+            <td><span class="badge b-pass">3/3 ผ่าน (0 Fallback)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tier 2 (Medium/Vision)</strong></td>
+            <td>NVIDIA NIM <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code></td>
+            <td>Fallback → <code>gemma4:e2b</code></td>
+            <td>3,498 ms</td>
+            <td><span class="badge b-pass">3/3 ผ่าน (0 Fallback)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tier 3 (Complex)</strong></td>
+            <td>NVIDIA NIM <code>nvidia/nemotron-3-ultra-550b-a55b</code></td>
+            <td><code>SSE stream: true</code>, Fallback → Tier 2 → Tier 1</td>
+            <td>14,779 ms</td>
+            <td><span class="badge b-pass">3/3 ผ่าน (0 Fallback)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2 &amp; 3 + Auto Wiki</strong></td>
+            <td><code>firebase-client.mjs</code>, <code>sync-assets-manifest.mjs</code>, <code>generate-wiki.mjs</code></td>
+            <td>Spark Free Tier + <code>docs/WIKI.md</code></td>
+            <td>-</td>
+            <td><span class="badge b-pass">Tests ผ่านทั้งหมด</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>สรุปผลทดสอบจริงรายเครื่องมือ (Tool-by-Tool Audit)</h2>
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab active" data-filter="all">ทั้งหมด (12)</button>
+          <button class="tab" data-filter="pass">ผ่าน / ใช้งานได้ (5)</button>
+          <button class="tab" data-filter="blocked">ปิดตัว / ติด Gate / ไม่พร้อมใช้ (7)</button>
+        </div>
+        <input class="search" id="search-input" type="search" placeholder="ค้นหาชื่อเครื่องมือหรือข้อจำกัด..." />
+      </div>
+      <div class="grid" id="tool-grid"></div>
+    </section>
+  </div>
+  <script>
+    const ROUTER_TIERS = {
+      1: {
+        tier: 'Tier 1 — Simple',
+        primary: 'Ollama Local: gemma4:e2b (think: false)',
+        fallback: 'None (Local Unlimited)',
+        latency: '3,200 ms (avg)',
+        stability: '3/3 ผ่าน (Fallback 0/3)',
+        cost: '0 THB'
+      },
+      2: {
+        tier: 'Tier 2 — Medium / Vision',
+        primary: 'NVIDIA NIM: nvidia/nemotron-3.5-super-vl-120b-a12b',
+        fallback: 'Ollama Local: gemma4:e2b',
+        latency: '3,498 ms (avg)',
+        stability: '3/3 ผ่าน (Fallback 0/3)',
+        cost: '0 THB (NVIDIA NIM Free Tier)'
+      },
+      3: {
+        tier: 'Tier 3 — Complex / Auto Wiki',
+        primary: 'NVIDIA NIM: nvidia/nemotron-3-ultra-550b-a55b (SSE stream: true)',
+        fallback: 'Tier 2 (Super VL 120B) -> Tier 1 (gemma4:e2b)',
+        latency: '14,779 ms (avg)',
+        stability: '3/3 ผ่าน (Fallback 0/3)',
+        cost: '0 THB (NVIDIA NIM Free Tier)'
+      }
+    };
+
+    const TOOLS = [
+      {
+        name: 'Google Stitch (MCP)',
+        category: 'UI Design & MCP',
+        status: 'pass',
+        badge: 'ผ่าน (0 บาท)',
+        summary: 'ตั้งค่า STITCH_API_KEY ใน mcp_config.json เชื่อมต่อ Official Remote MCP (https://stitch.googleapis.com/mcp) สำเร็จ ทดสอบ initialize, tools/list และ list_projects ได้ HTTP/1.1 200 OK',
+        limit: 'ข้อจำกัด: แพ็กเกจ @google/stitch-sdk เป็น library SDK ไม่ใช่ CLI binary จึงต้องชี้ตรงไปที่ Remote HTTP endpoint (serverUrl + X-Goog-Api-Key) แทน npx stdio'
+      },
+      {
+        name: 'Pomelli',
+        category: 'Brand Identity',
+        status: 'pass',
+        badge: 'ผ่าน (0 บาท)',
+        summary: 'Export ไฟล์ assets/brand/github_brand_book_by_pomelli.pdf (6 หน้า) สำเร็จ ได้ฟอนต์ Noto Sans, สี 5 สี (#FFFFFF, #0D1117, #1F883D, #1F2328, #F6F8FA) และ Brand Voice พร้อมซิงก์เข้า manifest.json แล้ว',
+        limit: 'ข้อจำกัด: ใส่ลิงก์ GitHub Repo แล้วจะดึงแบรนด์ของเว็บ GitHub แทนตัวโปรเจกต์'
+      },
+      {
+        name: 'NotebookLM',
+        category: 'Knowledge & RAG',
+        status: 'pass',
+        badge: 'ผ่าน (0 บาท)',
+        summary: 'สร้าง Notebook "ทดสอบระบบเชื่อมต่อเครื่องมือ Google Phase 1" มีแหล่งข้อมูล ACTIVE ครบ 3 รายการ (22,503 tokens): ลิงก์ GitHub, google_15_tools_phase1_test_full_context.md และ github_brand_book_by_pomelli.pdf',
+        limit: 'ข้อจำกัด: ใส่ลิงก์ GitHub อย่างเดียวอ่านได้แค่หน้า HTML แรก ต้องรวมไฟล์ Markdown/PDF อัปโหลดเข้าไปจึงจะอ่านครบทั้ง Repo'
+      },
+      {
+        name: 'Flow Music',
+        category: 'Audio & Music',
+        status: 'pass',
+        badge: 'ผ่าน (0 บาท)',
+        summary: 'สำรวจและทดลองใช้งานจริงบน https://flowmusic.app (โมเดล Lyria 3.5, แทนที่ MusicFX) เป็นตัวเสริมเดียวที่เปิดใช้งานได้จริงและสร้างเสียงเพลงได้โดยไม่ผูก Billing',
+        limit: 'หมายเหตุ: วางไฟล์ .mp3/.wav/.mp4 ที่ดาวน์โหลดลงใน assets/media/ แล้วรัน node scripts/sync-assets-manifest.mjs เพื่อซิงก์เข้าแอป'
+      },
+      {
+        name: '3-Tier Ollama + NIM Router',
+        category: 'Local Fallback Stack',
+        status: 'pass',
+        badge: 'ผ่าน 9/9 (0 บาท)',
+        summary: 'ทดสอบ Stability Benchmark ครบ 9 รอบ (3/3 ทุก Tier, Fallback 0/9) พร้อม Proxy http://127.0.0.1:11435, Firebase Spark Rules, และ Auto Wiki (docs/WIKI.md) ผ่านทดสอบ test-phase2/3/wiki ทั้งหมด',
+        limit: 'ข้อจำกัด: ใช้แทน GEMINI_API_KEY แบบ 0 บาทสมบูรณ์ ไม่ต้องผูก Cloud Billing'
+      },
+      {
+        name: 'Firebase Studio',
+        category: 'Cloud IDE & Hosting',
+        status: 'blocked',
+        badge: 'ปิดสร้างใหม่ / Sunsetting',
+        summary: 'ตรวจสอบหน้า https://firebase.studio และเอกสาร migrating-project พบประกาศปิดบริการถาวร 22 มี.ค. 2027 และปิดการสร้าง Workspace ใหม่ + สมัครผู้ใช้ใหม่ตั้งแต่ 22 มิ.ย. 2026',
+        limit: 'แนวทางทดแทน: Google แนะนำย้ายไป Google AI Studio หรือ Google Antigravity ส่วนโปรเจกต์นี้ใช้ Firebase Spark Free Tier (firebase.json + firestore.rules) บนเครื่องแทน'
+      },
+      {
+        name: 'Jules',
+        category: 'Coding Agent',
+        status: 'blocked',
+        badge: 'Read-Only / Error',
+        summary: 'เข้าหน้าเว็บได้แบบ Read-Only ไม่สามารถสั่งเขียนโค้ดหรือรันงานจริงได้ กด Run and snapshot แล้วขึ้น Error',
+        limit: 'ข้อจำกัด: มีแบนเนอร์แจ้งปิดตัว 31 ธ.ค. 2026'
+      },
+      {
+        name: 'Code Wiki (codewiki.google)',
+        category: 'Repo Documentation',
+        status: 'blocked',
+        badge: 'ติด Catalog Gate',
+        summary: 'Repo ส่วนตัวหรือ Repo ใหม่ที่ไม่อยู่ใน Index จะขึ้นหน้า Request repository ไม่สามารถสร้าง Wiki อัตโนมัติบนเว็บได้',
+        limit: 'แนวทางทดแทน: สร้างสคริปต์ scripts/generate-wiki.mjs บนเครื่องผลิต docs/WIKI.md ผ่าน nemotron-3-ultra-550b-a55b สำเร็จแล้ว'
+      },
+      {
+        name: 'Opal',
+        category: 'No-Code AI Builder',
+        status: 'blocked',
+        badge: 'ปิดตัวแล้ว',
+        summary: 'ข้ามการทดสอบเนื่องจากมีรายงานปิดตัวให้บริการเมื่อวันที่ 17 พ.ย. 2026',
+        limit: 'สถานะ: ยุติการให้บริการ (Sunset)'
+      },
+      {
+        name: 'Mixboard',
+        category: 'Visual Concepting',
+        status: 'blocked',
+        badge: 'ใช้งานไม่ได้',
+        summary: 'จากการเข้าสำรวจและทดลองใช้งานจริงของผู้ใช้ พบว่าไม่สามารถใช้งานสร้างงานจริงในรอบทดสอบนี้ได้',
+        limit: 'สถานะ: ไม่พร้อมใช้งานในสภาพแวดล้อมทดสอบจริง (Google Labs Experiment)'
+      },
+      {
+        name: 'Learn Your Way',
+        category: 'Adaptive Learning',
+        status: 'blocked',
+        badge: 'ติด Waitlist',
+        summary: 'จากการเข้าสำรวจและทดลองใช้งานจริงของผู้ใช้ ยังติดสถานะ Waitlist สำหรับการอัปโหลดเอกสาร/PDF ของตัวเอง',
+        limit: 'สถานะ: รอคิว Waitlist (เปิดเฉพาะเดโมตำรา OpenStax)'
+      },
+      {
+        name: 'Disco',
+        category: 'AI Browser / GenTabs',
+        status: 'blocked',
+        badge: 'Waitlist / macOS Only',
+        summary: 'จากการเข้าสำรวจและทดลองใช้งานจริงของผู้ใช้ ยังติด Waitlist และจำกัดเฉพาะระบบปฏิบัติการ macOS',
+        limit: 'ข้อจำกัด: ไม่รองรับ Windows 11 ในสภาพแวดล้อมทดสอบนี้'
+      }
+    ];
+
+    const simOut = document.getElementById('sim-output');
+    function renderSim(tierId) {
+      const d = ROUTER_TIERS[tierId];
+      simOut.innerHTML = [
+        `<div><strong>${d.tier}</strong></div>`,
+        `<div>Primary  : ${d.primary}</div>`,
+        `<div>Fallback : ${d.fallback}</div>`,
+        `<div>Latency  : ${d.latency} | Stability: ${d.stability}</div>`,
+        `<div>Cost     : ${d.cost}</div>`
+      ].join('');
+    }
+
+    document.querySelectorAll('.sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSim(btn.dataset.tier);
+      });
+    });
+
+    const grid = document.getElementById('tool-grid');
+    let activeFilter = 'all';
+    let query = '';
+
+    function renderTools() {
+      const items = TOOLS.filter(t => {
+        const matchFilter = activeFilter === 'all' || t.status === activeFilter;
+        const q = query.trim().toLowerCase();
+        const matchQuery = !q || (t.name + ' ' + t.summary + ' ' + t.limit).toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+      grid.innerHTML = items.map(t => {
+        const badgeClass = t.status === 'pass' ? 'b-pass' : (t.badge.includes('Waitlist') ? 'b-warn' : 'b-fail');
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <div class="cat">${t.category}</div>
+                <h3>${t.name}</h3>
+              </div>
+              <span class="badge ${badgeClass}">${t.badge}</span>
+            </div>
+            <p>${t.summary}</p>
+            <div class="limit">${t.limit}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        renderTools();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      query = e.target.value;
+      renderTools();
+    });
+
+    renderSim('1');
+    renderTools();
+  </script>
+</body>
+</html>
