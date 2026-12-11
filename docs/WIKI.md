@@ -2,23 +2,22 @@
 
 # 📖 Code Wiki: Google 15-Tool Connectivity — Zero-Cost End-to-End Test Repo
 
-> **โปรเจกต์ทดสอบการเชื่อมต่อ Google AI Tools ภายใต้งบ 0 บาท (Strict 0 THB)**  
-> ไม่ผูก Cloud Billing · ไม่ใช้ Paid API · ใช้ Ollama + NVIDIA NIM เป็น Zero-Cost Router
+> **โปรเจกต์**: ทดสอบการเชื่อมต่อ Google AI Tools ภายใต้งบ **0 บาท (Strict 0 THB)**  
+> **สถาปัตยกรรม**: 3-Tier Zero-Cost Router (Ollama + NVIDIA NIM) + Firebase Spark + Assets Manifest Bridge
 
 ---
 
 ## 1. ภาพรวมสถาปัตยกรรม (Architecture Overview)
 
-### แนวคิดหลัก
-- **Frontend (Static)**: `index.html` + `app.js` — แสดงเมนู กาแฟ ตะกร้าสั่งซื้อ รันบน Firebase Hosting (Spark Free)
-- **Zero-Cost Model Router** (`src/model-router.mjs`): 3-Tier Fallback Chain
-  - **Tier 1 (Simple)**: Local Ollama `gemma4:e2b` — 0 บาท ไม่จำกัด
-  - **Tier 2 (Medium)**: NVIDIA NIM `nemotron-3.5-super-vl-120b-a12b` → Fallback Ollama
-  - **Tier 3 (Complex)**: NVIDIA NIM `nemotron-3-ultra-550b-a55b` (SSE Streaming) → Fallback Tier 2 → Fallback Ollama
-- **Firebase Spark Free Tier**: Firestore (menu read, orders CRUD per user) + Hosting
-- **Assets Manifest** (`assets/manifest.json`): Bridge สำหรับ Brand Assets, Media, Knowledge Docs — sync ด้วย `scripts/sync-assets-manifest.mjs`
-- **Proxy Adapter** (`scripts/gemini-ollama-proxy.mjs`): แปลง Gemini API Request ↔ Ollama Payload
-- **AI Recommendation** (`src/ai-recommendation.mjs`): สร้าง Prompt ให้ Barista Assistant ตาม Mood + Cart
-- **Auto Wiki Generator** (`scripts/generate-wiki.mjs`): ใช้ Router เองสร้าง `docs/WIKI.md`
+### Core Concept
+ระบบแบ่งเป็น 4 โดเมนหลักที่ทำงานร่วมกันแบบ **Zero-Cost** โดยไม่ผูก Cloud Billing:
 
-### ข้อ
+| โดเมน | เทคโนโลยี | หน้าที่หลัก | ค่าใช้จ่าย |
+|------|----------|------------|-----------|
+| **Frontend** | Vanilla JS + HTML/CSS (index.html, app.js, stitch-kopiflow-ui.html) | UI เมนู สั่งซื้อ ตะกร้า แสดงผล AI | 0 THB (Static Hosting) |
+| **AI Router** | `src/model-router.mjs` + `scripts/gemini-ollama-proxy.mjs` | จัดการ 3 ระดับความซับซ้อน + Auto Fallback + SSE Streaming | 0 THB (Local Ollama + NVIDIA NIM Free Tier) |
+| **Backend/DB** | Firebase Spark (Firestore) + `src/firebase-client.mjs` | จัดเก็บออเดอร์ ผู้ใช้ (Authenticated only) | 0 THB (Spark Free Tier) |
+| **Assets/Knowledge** | `scripts/sync-assets-manifest.mjs` + `assets/manifest.json` | Manifest แบรนด์ สื่อ ความรู้ ให้ Agent เรียกใช้ | 0 THB (Local FS + Git) |
+
+### Key Principles
+- **Strict 0 THB Guardrail**: ไม่มี Paid API, ไม่มี Cloud Billing, ใช้เฉพาะ Free
