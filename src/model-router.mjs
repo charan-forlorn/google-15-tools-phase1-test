@@ -2,7 +2,7 @@
 // Routes tasks by complexity across:
 //   1. simple  -> Local Ollama (gemma4:e2b) [0 THB, unlimited]
 //   2. medium  -> Ollama Cloud (gemma4:31b-cloud) or Local fallback [0 THB]
-//   3. complex -> NVIDIA NIM (OpenAI-compatible) with auto-fallback to Ollama on missing key / 402 / 429
+//   3. complex -> NVIDIA NIM (mistralai/mistral-large-4-1t-a52b) with auto-fallback to Ollama on missing key / 402 / 429
 
 export function classifyTaskComplexity(prompt, hint = '') {
   if (hint === 'simple' || hint === 'medium' || hint === 'complex') return hint;
@@ -22,7 +22,7 @@ export function classifyTaskComplexity(prompt, hint = '') {
 
 export function selectRoute(complexity, env = process.env) {
   const hasNimKey = Boolean(env.NVIDIA_NIM_API_KEY || env.NVIDIA_API_KEY);
-  const nimModel = env.NVIDIA_NIM_MODEL || 'meta/llama-3.3-70b-instruct';
+  const nimModel = env.NVIDIA_NIM_MODEL || 'mistralai/mistral-large-4-1t-a52b';
   const localModel = env.OLLAMA_MODEL || 'gemma4:e2b';
   const cloudModel = env.OLLAMA_CLOUD_MODEL || 'gemma4:31b-cloud';
 
@@ -74,7 +74,7 @@ async function callNvidiaNim(baseUrl, apiKey, model, messages, options = {}) {
       model,
       messages,
       temperature: options.temperature ?? 0.3,
-      max_tokens: options.maxTokens ?? 512
+      max_tokens: options.maxTokens ?? 1024
     })
   });
   if (!res.ok) {
@@ -83,7 +83,8 @@ async function callNvidiaNim(baseUrl, apiKey, model, messages, options = {}) {
     throw err;
   }
   const data = await res.json();
-  const text = data?.choices?.[0]?.message?.content?.trim();
+  const msg = data?.choices?.[0]?.message;
+  const text = (msg?.content || msg?.reasoning_content || '').trim();
   if (!text) throw new Error('Empty NVIDIA NIM response');
   return text;
 }
